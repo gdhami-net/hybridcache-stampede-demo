@@ -16,9 +16,10 @@ calls:
 
 ```bash
 dotnet run
-# burst 50 parallel requests (PowerShell):
-1..50 | ForEach-Object -Parallel { irm http://localhost:5000/classic } | Select-Object -Last 1
-1..50 | ForEach-Object -Parallel { irm http://localhost:5000/hybrid } | Select-Object -Last 1
+# burst 50 parallel requests (PowerShell 7+; -ThrottleLimit raises the
+# default of 5 concurrent runspaces so all 50 actually overlap):
+1..50 | ForEach-Object -Parallel { irm http://localhost:5131/classic } -ThrottleLimit 50 | Select-Object -Last 1
+1..50 | ForEach-Object -Parallel { irm http://localhost:5131/hybrid } -ThrottleLimit 50 | Select-Object -Last 1
 ```
 
 Requires .NET 10 SDK. MIT license.
